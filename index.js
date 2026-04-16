@@ -6,7 +6,7 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT
-const API_KEY = process.env.API_KEY;
+const WEATHER_API_KEY = process.env.WEATHER_API_KEY;
 const API_URL = "https://api.openweathermap.org/data/2.5/weather"
 
 app.use(express.static("public"))
@@ -20,7 +20,7 @@ app.post("/",async (req,res)=>{
     const request = req.body;
     const result = await axios.get(API_URL, {params:{
         q: request.city,
-        appid: API_KEY,
+        appid: WEATHER_API_KEY,
         units: "metric"
     }})
     console.log(result.data);
