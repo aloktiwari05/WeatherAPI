@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Weather App</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🌤 Weather</h1>
+        <form method="POST" action="/">
+            <input type="text" name="city" value="<% if(locals.weather){ %><%= city %><% } %>" placeholder="Enter city">
+            <button type="submit">Go</button>
+        </form>
+
+        <% if (locals.error) { %>
+            <p class="error">
+                <%= error %>
+            </p>
+            <% } %>
+
+                <% if (locals.weather) { %>
+                    <div class="card">
+                        <h2>
+                            <%= weather.name %>
+                        </h2>
+                        <p class="temp">
+                            <%= weather.main.temp %>°C
+                        </p>
+                        <p>
+                            <%= weather.weather[0].description %>
+                        </p>
+
+                        <div class="details">
+                            <span>Humidity 💧 <%= weather.main.humidity %>%</span>
+                            <span>Wind 🌬 <%= weather.wind.speed %> m/s</span>
+                        </div>
+                    </div>
+                    <% } %>
+    </div>
+</body>
+
+</html>
